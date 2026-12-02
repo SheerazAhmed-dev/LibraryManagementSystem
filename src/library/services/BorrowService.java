@@ -3,6 +3,10 @@ import library.models.Book;
 import library.models.Member;
 import library.models.Transaction;
 import library.models.Reservation;
+import library.exceptions.BookNotFoundException;
+import library.exceptions.BookUnavailableException;
+import library.exceptions.BorrowLimitExceededException;
+import library.exceptions.MemberNotFoundException;
 import library.datastructures.DynamicArray;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -86,19 +90,19 @@ public class BorrowService{
         Member member = memberService.searchById(memberId);
         Book book = bookService.searchByISBN(isbn);
         if(member==null){
-            throw new IllegalArgumentException("Member not found");
+            throw new MemberNotFoundException("Member not found: " + memberId);
         }
         if(book==null){
-            throw new IllegalArgumentException("Book not found");
+            throw new BookNotFoundException("Book not found: " + isbn);
         }
         if(!member.isActive()){
             throw new IllegalStateException("Inactive members cannot borrow books");
         }
         if(book.getAvailableCopies()<=0){
-            throw new IllegalStateException("No available copies of this book");
+            throw new BookUnavailableException("No available copies of this book: " + isbn);
         }
         if(hasActiveBorrowing(memberId)){
-            throw new IllegalStateException("Member already has an active borrowing");
+            throw new BorrowLimitExceededException("Member already has an active borrowing: " + memberId);
         }
         if(!reserved && reservationService != null && reservationService.getWaitingCount(isbn)>0){
             throw new IllegalStateException("This book has pending reservations");
