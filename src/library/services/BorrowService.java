@@ -7,6 +7,7 @@ import library.exceptions.BookNotFoundException;
 import library.exceptions.BookUnavailableException;
 import library.exceptions.BorrowLimitExceededException;
 import library.exceptions.MemberNotFoundException;
+import library.exceptions.ReservationException;
 import library.datastructures.DynamicArray;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -62,11 +63,11 @@ public class BorrowService{
         }
         Reservation reservation = reservationService.getReservationById(reservationId);
         if(reservation==null || reservation.isCancelled() || reservation.isFulfilled()){
-            throw new IllegalArgumentException("Active reservation not found");
+            throw new ReservationException("Active reservation not found: " + reservationId);
         }
         Reservation nextReservation = reservationService.getNextReservation(reservation.getBook().getIsbn());
         if(nextReservation != reservation){
-            throw new IllegalStateException("This reservation is not next in the waiting queue");
+            throw new ReservationException("This reservation is not next in the waiting queue");
         }
         Transaction transaction = borrowBookInternal(transactionId,reservation.getMember().getId(),
                                                     reservation.getBook().getIsbn(),borrowDate,true);
@@ -75,7 +76,7 @@ public class BorrowService{
             transaction.finishReturn(borrowDate,0.0);
             Book book = transaction.getBook();
             book.setAvailableCopies(book.getAvailableCopies()+1);
-            throw new IllegalStateException("Unable to fulfil reservation");
+            throw new ReservationException("Unable to fulfil reservation");
         }
         return transaction;
     }
