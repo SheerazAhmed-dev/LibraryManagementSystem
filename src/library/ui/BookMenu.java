@@ -1,5 +1,6 @@
 package library.ui;
 import library.models.Book;
+import library.exceptions.BookNotFoundException;
 import library.services.BookService;
 import library.services.UndoService;
 import library.utilities.InputValidator;
@@ -90,7 +91,7 @@ public class BookMenu{
 
             System.out.println("Book added successfully!");
         }
-        catch(IllegalArgumentException | IllegalStateException e){
+        catch(BookNotFoundException | IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: " + e.getMessage());
         }
     }
