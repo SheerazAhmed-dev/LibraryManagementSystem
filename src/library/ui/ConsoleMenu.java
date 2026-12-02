@@ -10,6 +10,7 @@ public class ConsoleMenu{
     private ReportService reportService;
     private HistoryService historyService;
     private UndoService undoService;
+    private FileStorageService fileStorageService;
 
     public ConsoleMenu(BookService bookService,MemberService memberService,
                        BorrowService borrowService,ReservationService reservationService,
@@ -23,6 +24,7 @@ public class ConsoleMenu{
         this.reportService = reportService;
         this.historyService = historyService;
         this.undoService = undoService;
+        this.fileStorageService = new FileStorageService();
     }
 
     public void start(){
@@ -38,6 +40,7 @@ public class ConsoleMenu{
             System.out.println("5. Reports and Analytics");
             System.out.println("6. History and Activity Logs");
             System.out.println("7. Undo Operations");
+            System.out.println("8. File Storage");
             System.out.println("0. Exit");
             System.out.println("=================================");
             int choice = getMenuChoice();
@@ -62,6 +65,9 @@ public class ConsoleMenu{
                     break;
                 case 7:
                     new UndoMenu(scanner,undoService).showMenu();
+                    break;
+                case 8:
+                    new FileStorageMenu(scanner,fileStorageService,bookService,memberService).showMenu();
                     break;
                 case 0:
                     running = false;
