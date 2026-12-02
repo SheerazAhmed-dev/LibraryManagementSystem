@@ -4,6 +4,7 @@ import library.exceptions.BookNotFoundException;
 import library.exceptions.BookUnavailableException;
 import library.exceptions.BorrowLimitExceededException;
 import library.exceptions.MemberNotFoundException;
+import library.exceptions.ReservationException;
 import library.services.BorrowService;
 import library.services.MemberService;
 import library.services.BookService;
@@ -89,7 +90,7 @@ public class BorrowMenu{
             System.out.println("Generated Transaction ID: " + transactionId);
             transaction.displayDetails();
         }
-        catch(BookNotFoundException | BookUnavailableException | BorrowLimitExceededException | MemberNotFoundException | IllegalArgumentException | IllegalStateException e){
+        catch(BookNotFoundException | BookUnavailableException | BorrowLimitExceededException | MemberNotFoundException | ReservationException | IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: " + e.getMessage());
         }
     }
