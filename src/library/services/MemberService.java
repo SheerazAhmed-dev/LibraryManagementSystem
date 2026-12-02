@@ -1,5 +1,6 @@
 package library.services;
 import library.models.Member;
+import library.exceptions.MemberNotFoundException;
 import library.datastructures.DynamicArray;
 import library.datastructures.HashTable;
 public class MemberService{
@@ -60,7 +61,7 @@ public class MemberService{
     public void updateMember(String id,String name,String email,String phone){
         Member member = searchById(id);
         if(member==null){
-            throw new IllegalArgumentException("Member not found");
+            throw new MemberNotFoundException("Member not found: " + id);
         }
         if(name==null || name.isBlank() || email==null || email.isBlank() ||
            phone==null || phone.isBlank()){
