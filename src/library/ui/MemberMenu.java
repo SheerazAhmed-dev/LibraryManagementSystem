@@ -1,5 +1,6 @@
 package library.ui;
 import library.models.Member;
+import library.exceptions.MemberNotFoundException;
 import library.services.MemberService;
 import library.utilities.InputValidator;
 import library.datastructures.DynamicArray;
@@ -81,7 +82,7 @@ public class MemberMenu{
             memberService.registerMember(member);
             System.out.println("Member registered successfully!");
         }
-        catch(IllegalArgumentException e){
+        catch(MemberNotFoundException | IllegalArgumentException e){
             System.out.println("Error: " + e.getMessage());
         }
     }
