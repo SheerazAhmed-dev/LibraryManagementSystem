@@ -13,6 +13,7 @@ public class DynamicArray<T>{
     }
 
     @SuppressWarnings("unchecked")
+    // Doubles its capacity when full and copies existing elements into the new array.
     private void resize(int newCapacity){
         T[] newArray = (T[]) new Object[newCapacity];
         for(int i=0; i<size; i++){
@@ -44,6 +45,7 @@ public class DynamicArray<T>{
         size++;
     }
 
+    // Shifts elements right to make room for insertion at the requested index.
     public void insert(int index, T element){
         checkElement(element);
 
@@ -76,6 +78,7 @@ public class DynamicArray<T>{
         return oldElement;
     }
 
+    // Shifts later elements left after removal and then checks whether the array can shrink.
     public T remove(int index){
         checkIndex(index);
         T removedElement = elements[index];
@@ -89,6 +92,7 @@ public class DynamicArray<T>{
         return removedElement;
     }
 
+    // Shrinks the backing array when usage falls to one quarter of its capacity.
     private void shrinkIfNeeded(){
         if(capacity>INITIAL_CAPACITY && size<=capacity/4){
             int newCapacity;
