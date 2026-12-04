@@ -1,5 +1,6 @@
 package library.models;
 import library.interfaces.Displayable;
+/** Abstract base model containing the shared identity and contact information for people in the library system. */
 public abstract class Person implements Displayable{
     private String name;
     private String id;
