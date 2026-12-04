@@ -34,6 +34,7 @@ public class SinglyLinkedList<T>{
     }
 
     //Adding at the begining
+    // Adds a node at the beginning by linking it before the current head.
     public void addFirst(T element){
         checkElement(element);
         Node<T> newNode = new Node<>(element);
@@ -48,6 +49,7 @@ public class SinglyLinkedList<T>{
     }
 
     //adding at the last
+    // Adds a node at the end by attaching it to the tail reference.
     public void addLast(T element){
         checkElement(element);
         Node<T> newNode = new Node<>(element);
@@ -63,6 +65,7 @@ public class SinglyLinkedList<T>{
     }
 
     //Method to add element at a specific index
+    // Walks to the node before the requested position and links the new node into the chain.
     public void insert(int index, T element){
         checkElement(element);
         if(index<0 || index>size){
@@ -89,6 +92,7 @@ public class SinglyLinkedList<T>{
     }
 
     //method to remove the first element
+    // Removes the first node and updates the tail when the list becomes empty.
     public T removeFirst(){
         if(head==null){
             throw new IllegalStateException("List is empty!");
@@ -103,6 +107,7 @@ public class SinglyLinkedList<T>{
     }
 
     //method to remove the last element
+    // Finds the final node by traversal because a singly linked list has no backward links.
     public T removeLast(){
         if(head==null){
             throw new IllegalStateException("List is empty!");
