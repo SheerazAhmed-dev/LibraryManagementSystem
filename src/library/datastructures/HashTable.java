@@ -21,10 +21,12 @@ public class HashTable<K, V>{
         table = (Node<K, V>[]) new Node[capacity];
     }
 
+    // Maps a key to a valid bucket index using its hash code and the current capacity.
     private int hash(K key){
         return Math.floorMod(key.hashCode(), capacity);
     }
 
+    // Inserts a new key-value pair or replaces the value when the key already exists.
     public void put(K key, V value){
         if(value==null || key==null){
             throw new IllegalArgumentException("Key/value must not be null");
@@ -47,6 +49,7 @@ public class HashTable<K, V>{
         }
     }
 
+    // Looks up a key by traversing the linked chain in its calculated bucket.
     public V get(K key){
         if(key==null){
             throw new IllegalArgumentException("Key must not be null!");
@@ -77,6 +80,7 @@ public class HashTable<K, V>{
         return false;
     }
 
+    // Removes a key-value pair while reconnecting the surrounding nodes in its bucket chain.
     public V remove(K key){
         if(key==null){
             throw new IllegalArgumentException("Key must not be null!");
@@ -104,6 +108,7 @@ public class HashTable<K, V>{
     }
 
     @SuppressWarnings("unchecked")
+    // Rehashes every existing node into a doubled table because bucket indexes depend on capacity.
     private void resize(){
         int newCapacity = capacity * 2;
         Node<K, V>[] newTable = (Node<K, V>[]) new Node[newCapacity];
