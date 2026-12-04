@@ -1,5 +1,6 @@
 package library.models;
 import java.time.LocalDate;
+/** Represents a member's place in the waiting list for a book that is currently unavailable. */
 public class Reservation{
     private String reservationId;
     private Member member;
@@ -37,12 +38,14 @@ public class Reservation{
     public boolean isCancelled(){
         return cancelled;
     }
+    // Marks a pending reservation as fulfilled; completed reservations cannot be fulfilled again.
     public void fulfill(){
         if(cancelled || fulfilled){
             throw new IllegalStateException("Reservation is already completed");
         }
         fulfilled = true;
     }
+    // Cancels a pending reservation without changing an already completed reservation.
     public void cancel(){
         if(fulfilled || cancelled){
             throw new IllegalStateException("Reservation is already completed");
