@@ -1,8 +1,3 @@
-/*
- * Test harness implementation and test-case design assisted by ChatGPT (OpenAI).
- * Prepared for the Library Management System team; reviewed for fit with the
- * project's existing service APIs and kept separate from the application entry point.
- */
 package library;
 
 import library.datastructures.DynamicArray;
