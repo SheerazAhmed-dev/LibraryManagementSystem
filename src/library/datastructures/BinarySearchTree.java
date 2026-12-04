@@ -36,6 +36,7 @@ public class BinarySearchTree{
         return root == null;
     }
 
+    // Inserts titles according to case-insensitive comparison; duplicate titles share one node and keep ISBNs in a linked list.
     public void insert(String title, String isbn){
         if(title == null || title.trim().isEmpty()){
             throw new IllegalArgumentException("Book title is empty! enter valid title");
@@ -86,6 +87,7 @@ public class BinarySearchTree{
         }
     }
 
+    // Searches for a title and returns a copy of its ISBN list so callers do not modify the tree's list directly.
     public SinglyLinkedList<String> search(String title){
         if(title==null || title.trim().isEmpty()){
             throw new IllegalArgumentException("Enter valid book title, book title cannot be empty!");
@@ -109,6 +111,7 @@ public class BinarySearchTree{
         return find(title.trim()) != null;
     }
 
+    // Finds a node by following the left or right branch according to the title comparison.
     private Node find(String title){
         Node temp = root;
         while(temp != null){
@@ -125,6 +128,7 @@ public class BinarySearchTree{
         return null;
     }
 
+    // Removes one ISBN from a title node and removes the tree node only when no ISBNs remain.
     public boolean delete(String title, String isbn){
         if(title==null || title.trim().isEmpty() || isbn==null || isbn.trim().isEmpty()){
             throw new IllegalArgumentException("Title/Isbn invalid!");
@@ -161,6 +165,7 @@ public class BinarySearchTree{
         return true;
     }
 
+    // Recursively removes a title node while preserving the binary search tree ordering.
     private Node deleteRecursive(Node node, String title){
         if(node == null){
             return null;
@@ -186,6 +191,7 @@ public class BinarySearchTree{
         return node;
     }
 
+    // Returns the leftmost node in a subtree, which is the in-order successor candidate.
     private Node findMin(Node node){
         while(node.left != null){
             node = node.left;
