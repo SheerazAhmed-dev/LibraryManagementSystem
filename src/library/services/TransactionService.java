@@ -8,6 +8,7 @@ public class TransactionService{
     public TransactionService(){
         transactions = new SinglyLinkedList<>();
     }
+    // Adds a transaction to the transaction collection and linked history structure.
     public void addTransaction(Transaction transaction){
         if(transaction==null){
             throw new IllegalArgumentException("Transaction cannot be null");
