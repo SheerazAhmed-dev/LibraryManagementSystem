@@ -80,6 +80,7 @@ public class BorrowService{
         }
         return transaction;
     }
+    // Centralizes borrowing validation and updates the transaction, book availability, and activity history.
     private Transaction borrowBookInternal(String transactionId,String memberId,String isbn,LocalDate borrowDate,boolean reserved){
         if(transactionId==null || transactionId.isBlank()||
            memberId==null || memberId.isBlank() || isbn==null || isbn.isBlank() || borrowDate==null){
@@ -120,6 +121,7 @@ public class BorrowService{
         );
         return transaction;
     }
+    // Processes a return, calculates any overdue fine, restores availability, and checks the reservation queue.
     public Transaction returnBook(String transactionId,LocalDate returnDate){
         if(transactionId==null || transactionId.isBlank() || returnDate==null){
             throw new IllegalArgumentException("Invalid return details");
@@ -148,6 +150,7 @@ public class BorrowService{
         }
         return transaction;
     }
+    // Calculates the fine from overdue days multiplied by the configured daily rate.
     public double calculateFine(Transaction transaction,LocalDate returnDate){
         if(transaction==null || returnDate==null){
             throw new IllegalArgumentException("Invalid fine calculation details");
