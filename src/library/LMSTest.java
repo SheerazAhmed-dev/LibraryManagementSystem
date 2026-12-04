@@ -1,3 +1,9 @@
+/*
+ * Test Harness Developed with Assistance from ChatGPT (OpenAI).
+ * Test case design, implementation, and integration were assisted by ChatGPT
+ * to provide automated testing of the Library Management System's core
+ * functionality while preserving the existing project architecture.
+ */
 package library;
 
 import library.datastructures.DynamicArray;
