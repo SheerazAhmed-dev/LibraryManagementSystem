@@ -77,6 +77,7 @@ public class UndoService{
         return false;
     }
 
+    // Reverses the most recent supported catalog operation using the action at the top of the stack.
     public boolean undo(){
         if(undoStack.isEmpty()){
             return false;
