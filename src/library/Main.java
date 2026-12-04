@@ -1,7 +1,9 @@
 package library;
 import library.services.*;
 import library.ui.ConsoleMenu;
+/** Creates the shared services, connects their dependencies, and starts the application's main console menu. */
 public class Main{
+    // Shared service instances ensure all modules use the same in-memory records and history.
     public static void main(String[] args){
         HistoryService historyService = new HistoryService();
         BookService bookService = new BookService(historyService);
