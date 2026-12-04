@@ -19,6 +19,7 @@ public class MemberService{
         memberIndex = new HashTable<>();
         this.historyService = historyService;
     }
+    // Registers a member in the primary array and ID hash table.
     public void registerMember(Member member){
         if(member==null){
             throw new IllegalArgumentException("Member cannot be null");
@@ -125,6 +126,7 @@ public class MemberService{
         }
         return result;
     }
+    // Sorts a copy of the member list alphabetically using Bubble Sort.
     public DynamicArray<Member> sortByName(){
         DynamicArray<Member> result = getAllMembers();
         for(int i=0; i<result.size()-1; i++){
