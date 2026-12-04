@@ -14,6 +14,7 @@ public class FileStorageService{
     private final Path booksFile = directory.resolve("books.txt");
     private final Path membersFile = directory.resolve("members.txt");
 
+    // Writes book fields to a pipe-delimited UTF-8 file; text fields are Base64-encoded to protect delimiters.
     public void saveBooks(BookService bookService) throws IOException{
         Files.createDirectories(directory);
         StringBuilder data = new StringBuilder();
@@ -32,6 +33,7 @@ public class FileStorageService{
         Files.writeString(booksFile,data.toString(),StandardCharsets.UTF_8);
     }
 
+    // Writes member fields to a pipe-delimited UTF-8 file with encoded text fields.
     public void saveMembers(MemberService memberService) throws IOException{
         Files.createDirectories(directory);
         StringBuilder data = new StringBuilder();
@@ -47,6 +49,7 @@ public class FileStorageService{
         Files.writeString(membersFile,data.toString(),StandardCharsets.UTF_8);
     }
 
+    // Reads book records, skips malformed or duplicate entries, and rebuilds the catalog through BookService.
     public int loadBooks(BookService bookService) throws IOException{
         if(!Files.exists(booksFile)){
             return 0;
@@ -76,6 +79,7 @@ public class FileStorageService{
         return loaded;
     }
 
+    // Reads member records and registers valid members while skipping duplicates and malformed rows.
     public int loadMembers(MemberService memberService) throws IOException{
         if(!Files.exists(membersFile)){
             return 0;
