@@ -1,5 +1,6 @@
 package library.services;
 import library.models.Book;
+import library.exceptions.BookNotFoundException;
 import library.datastructures.DynamicArray;
 import library.datastructures.HashTable;
 import library.datastructures.BinarySearchTree;
@@ -23,6 +24,7 @@ public class BookService{
         titleIndex = new BinarySearchTree();
         this.historyService = historyService;
     }
+    // Adds a book to the primary collection and updates both search indexes.
     public void addBook(Book book){
         if(book==null){
             throw new IllegalArgumentException("Book cannot be null");
@@ -91,7 +93,7 @@ public class BookService{
         Book book = searchByISBN(isbn);
 
         if(book==null){
-            throw new IllegalArgumentException("Book not found");
+            throw new BookNotFoundException("Book not found: " + isbn);
         }
         if(title==null || title.isBlank() || author==null || author.isBlank() ||
            publisher==null || publisher.isBlank() || category==null || category.isBlank()){
@@ -116,7 +118,7 @@ public class BookService{
         }
         Book book = searchByISBN(isbn);
         if(book==null){
-            return false;
+            throw new BookNotFoundException("Book not found: " + isbn);
         }
         if(book.getBorrowedCopies()>0){
             throw new IllegalStateException("Cannot delete a book with active borrowings");
@@ -143,6 +145,7 @@ public class BookService{
         }
         return result;
     }
+    // Sorts a copy of the catalog alphabetically using Bubble Sort; the stored catalog order is unchanged.
     public DynamicArray<Book> sortByTitle(){
         DynamicArray<Book> result = getAllBooks();
         for(int i=0; i<result.size()-1; i++){

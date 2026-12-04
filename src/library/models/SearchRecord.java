@@ -1,5 +1,6 @@
 package library.models;
 import java.time.LocalDateTime;
+/** Stores the query type, query text, result count, and timestamp for a search operation. */
 public class SearchRecord{
     private String searchId;
     private String searchQuery;

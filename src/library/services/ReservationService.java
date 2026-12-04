@@ -2,6 +2,7 @@ package library.services;
 import library.models.Book;
 import library.models.Member;
 import library.models.Reservation;
+import library.exceptions.ReservationException;
 import library.datastructures.CircularQueue;
 import library.datastructures.DynamicArray;
 import library.datastructures.HashTable;
@@ -27,20 +28,20 @@ public class ReservationService{
             throw new IllegalArgumentException("Invalid reservation details");
         }
         if(!member.isActive()){
-            throw new IllegalArgumentException("Inactive members cannot reserve books");
+            throw new ReservationException("Inactive members cannot reserve books");
         }
         if(book.getAvailableCopies()>0){
-            throw new IllegalArgumentException("Book is currently available. Reservation is not required");
+            throw new ReservationException("Book is currently available. Reservation is not required");
         }
         if(getReservationById(reservationId) != null){
-            throw new IllegalArgumentException("Reservation ID already exists");
+            throw new ReservationException("Reservation ID already exists: " + reservationId);
         }
         for(int i=0; i<reservations.size(); i++){
             Reservation existing = reservations.get(i);
             if(existing.getMember().getId().equalsIgnoreCase(member.getId()) &&
                existing.getBook().getIsbn().equalsIgnoreCase(book.getIsbn()) &&
                !existing.isCancelled() && !existing.isFulfilled()){
-                throw new IllegalArgumentException("Member already has a pending reservation for this book");
+                throw new ReservationException("Member already has a pending reservation for this book");
             }
         }
         Reservation reservation = new Reservation(reservationId,member,book);
@@ -74,6 +75,7 @@ public class ReservationService{
         return true;
     }
 
+    // Returns the next pending reservation at the front of the queue.
     public Reservation getNextReservation(String isbn){
         if(isbn==null || isbn.isBlank()){
             return null;

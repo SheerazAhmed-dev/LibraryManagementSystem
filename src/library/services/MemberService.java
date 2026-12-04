@@ -1,5 +1,6 @@
 package library.services;
 import library.models.Member;
+import library.exceptions.MemberNotFoundException;
 import library.datastructures.DynamicArray;
 import library.datastructures.HashTable;
 public class MemberService{
@@ -18,6 +19,7 @@ public class MemberService{
         memberIndex = new HashTable<>();
         this.historyService = historyService;
     }
+    // Registers a member in the primary array and ID hash table.
     public void registerMember(Member member){
         if(member==null){
             throw new IllegalArgumentException("Member cannot be null");
@@ -60,7 +62,7 @@ public class MemberService{
     public void updateMember(String id,String name,String email,String phone){
         Member member = searchById(id);
         if(member==null){
-            throw new IllegalArgumentException("Member not found");
+            throw new MemberNotFoundException("Member not found: " + id);
         }
         if(name==null || name.isBlank() || email==null || email.isBlank() ||
            phone==null || phone.isBlank()){
@@ -124,6 +126,7 @@ public class MemberService{
         }
         return result;
     }
+    // Sorts a copy of the member list alphabetically using Bubble Sort.
     public DynamicArray<Member> sortByName(){
         DynamicArray<Member> result = getAllMembers();
         for(int i=0; i<result.size()-1; i++){

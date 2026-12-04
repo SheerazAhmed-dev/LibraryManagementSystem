@@ -2,6 +2,11 @@ package library.ui;
 import library.models.Book;
 import library.models.Member;
 import library.models.Reservation;
+import library.exceptions.ReservationException;
+import library.exceptions.BookNotFoundException;
+import library.exceptions.BookUnavailableException;
+import library.exceptions.BorrowLimitExceededException;
+import library.exceptions.MemberNotFoundException;
 import library.services.ReservationService;
 import library.services.MemberService;
 import library.services.BookService;
@@ -98,7 +103,7 @@ public class ReservationMenu{
             reservation.displayDetails();
             System.out.println("Position in waiting queue: " + reservationService.getWaitingCount(isbn));
         }
-        catch(IllegalArgumentException | IllegalStateException e){
+        catch(ReservationException | BookNotFoundException | BookUnavailableException | BorrowLimitExceededException | MemberNotFoundException | IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: " + e.getMessage());
         }
     }

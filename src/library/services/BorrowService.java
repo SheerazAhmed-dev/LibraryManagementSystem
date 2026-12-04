@@ -3,6 +3,11 @@ import library.models.Book;
 import library.models.Member;
 import library.models.Transaction;
 import library.models.Reservation;
+import library.exceptions.BookNotFoundException;
+import library.exceptions.BookUnavailableException;
+import library.exceptions.BorrowLimitExceededException;
+import library.exceptions.MemberNotFoundException;
+import library.exceptions.ReservationException;
 import library.datastructures.DynamicArray;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -58,11 +63,11 @@ public class BorrowService{
         }
         Reservation reservation = reservationService.getReservationById(reservationId);
         if(reservation==null || reservation.isCancelled() || reservation.isFulfilled()){
-            throw new IllegalArgumentException("Active reservation not found");
+            throw new ReservationException("Active reservation not found: " + reservationId);
         }
         Reservation nextReservation = reservationService.getNextReservation(reservation.getBook().getIsbn());
         if(nextReservation != reservation){
-            throw new IllegalStateException("This reservation is not next in the waiting queue");
+            throw new ReservationException("This reservation is not next in the waiting queue");
         }
         Transaction transaction = borrowBookInternal(transactionId,reservation.getMember().getId(),
                                                     reservation.getBook().getIsbn(),borrowDate,true);
@@ -71,10 +76,11 @@ public class BorrowService{
             transaction.finishReturn(borrowDate,0.0);
             Book book = transaction.getBook();
             book.setAvailableCopies(book.getAvailableCopies()+1);
-            throw new IllegalStateException("Unable to fulfil reservation");
+            throw new ReservationException("Unable to fulfil reservation");
         }
         return transaction;
     }
+    // Centralizes borrowing validation and updates the transaction, book availability, and activity history.
     private Transaction borrowBookInternal(String transactionId,String memberId,String isbn,LocalDate borrowDate,boolean reserved){
         if(transactionId==null || transactionId.isBlank()||
            memberId==null || memberId.isBlank() || isbn==null || isbn.isBlank() || borrowDate==null){
@@ -86,19 +92,19 @@ public class BorrowService{
         Member member = memberService.searchById(memberId);
         Book book = bookService.searchByISBN(isbn);
         if(member==null){
-            throw new IllegalArgumentException("Member not found");
+            throw new MemberNotFoundException("Member not found: " + memberId);
         }
         if(book==null){
-            throw new IllegalArgumentException("Book not found");
+            throw new BookNotFoundException("Book not found: " + isbn);
         }
         if(!member.isActive()){
             throw new IllegalStateException("Inactive members cannot borrow books");
         }
         if(book.getAvailableCopies()<=0){
-            throw new IllegalStateException("No available copies of this book");
+            throw new BookUnavailableException("No available copies of this book: " + isbn);
         }
         if(hasActiveBorrowing(memberId)){
-            throw new IllegalStateException("Member already has an active borrowing");
+            throw new BorrowLimitExceededException("Member already has an active borrowing: " + memberId);
         }
         if(!reserved && reservationService != null && reservationService.getWaitingCount(isbn)>0){
             throw new IllegalStateException("This book has pending reservations");
@@ -115,6 +121,7 @@ public class BorrowService{
         );
         return transaction;
     }
+    // Processes a return, calculates any overdue fine, restores availability, and checks the reservation queue.
     public Transaction returnBook(String transactionId,LocalDate returnDate){
         if(transactionId==null || transactionId.isBlank() || returnDate==null){
             throw new IllegalArgumentException("Invalid return details");
@@ -143,6 +150,7 @@ public class BorrowService{
         }
         return transaction;
     }
+    // Calculates the fine from overdue days multiplied by the configured daily rate.
     public double calculateFine(Transaction transaction,LocalDate returnDate){
         if(transaction==null || returnDate==null){
             throw new IllegalArgumentException("Invalid fine calculation details");

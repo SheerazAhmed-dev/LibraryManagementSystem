@@ -22,6 +22,7 @@ public class CircularQueue<T>{
         return size == capacity;
     }
 
+    // Adds an element at the next rear position, wrapping around with modulo arithmetic.
     public void enqueue(T data){
         if(data == null){
             throw new IllegalArgumentException("Null elements are not allowed!");
@@ -35,6 +36,7 @@ public class CircularQueue<T>{
     }
 
     @SuppressWarnings("unchecked")
+    // Copies queue elements in logical FIFO order into a larger array, resetting the indexes.
     private void resize(){
         int newcapacity = capacity*2;
         T[] newarray = (T[]) new Object[newcapacity];
@@ -47,6 +49,7 @@ public class CircularQueue<T>{
         rear = size - 1;
     }
 
+    // Removes and returns the front element, then advances the front index circularly.
     public T dequeue(){
         if(isEmpty()){
             throw new IllegalStateException("Queue is empty");

@@ -2,6 +2,7 @@ package library.models;
 import library.interfaces.Displayable;
 import library.interfaces.Searchable;
 
+/** Represents a catalog book and tracks its total, available, and borrowed copies. */
 public class Book implements Displayable,Searchable{
     private String title;
     private String isbn;
@@ -23,6 +24,7 @@ public class Book implements Displayable,Searchable{
         this.totalCopies = totalCopies;   
     }
     @Override
+    // Checks the searchable book fields for a case-insensitive partial match.
     public boolean matches(String query){
         if(query == null || query.trim().isEmpty()){
             return false;
@@ -69,6 +71,7 @@ public class Book implements Displayable,Searchable{
     public void setAuthor(String author){
         this.author = author;
     }
+    // Prevents the available-copy count from becoming negative or exceeding the total.
     public void setAvailableCopies(int availableCopies){
         if(availableCopies<0 || availableCopies>totalCopies){
             throw new IllegalArgumentException("Invalid available copies");
@@ -78,6 +81,7 @@ public class Book implements Displayable,Searchable{
     public void setPublicationYear(int publicationYear){
         this.publicationYear = publicationYear;
     }
+    // Adjusts total copies while preserving the number of copies already borrowed.
     public void setTotalCopies(int totalCopies){
         int borrowedCopies = getBorrowedCopies();
 

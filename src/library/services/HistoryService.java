@@ -16,6 +16,7 @@ public class HistoryService{
         activityCounter = 1;
         searchCounter = 1;
     }
+    // Creates and stores a timestamped activity record with a generated ID.
     public ActivityRecord logActivity(String activityType,String description,String memberId,String bookIsbn){
         String activityId = "ACT-" + activityCounter++;
         ActivityRecord record = new ActivityRecord(
@@ -24,6 +25,7 @@ public class HistoryService{
         activities.add(record);
         return record;
     }
+    // Creates and stores a search record with a generated ID.
     public SearchRecord logSearch(String searchQuery,String searchType,int resultCount){
         String searchId = "SRCH-" + searchCounter++;
         SearchRecord record = new SearchRecord(
