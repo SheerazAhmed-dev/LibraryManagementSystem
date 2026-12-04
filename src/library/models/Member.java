@@ -2,6 +2,7 @@ package library.models;
 import java.time.LocalDate;
 import library.interfaces.Searchable;
 
+/** Represents a registered library member, including membership status and registration date. */
 public class Member extends Person implements Searchable{
     private boolean activeStatus;
     private LocalDate registrationDate;
@@ -29,6 +30,7 @@ public class Member extends Person implements Searchable{
         System.out.println("Membership Status: " + (activeStatus ? "Active" : "Inactive"));
     }
     @Override
+    // Checks the member's name, ID, phone, and email for a case-insensitive partial match.
     public boolean matches(String query){
         if(query==null || query.trim().isEmpty()){
             return false;
