@@ -75,6 +75,7 @@ public class ReservationService{
         return true;
     }
 
+    // Returns the next pending reservation at the front of the queue.
     public Reservation getNextReservation(String isbn){
         if(isbn==null || isbn.isBlank()){
             return null;
