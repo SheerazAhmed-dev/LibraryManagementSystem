@@ -1,5 +1,6 @@
 package library.models;
 import java.time.LocalDate;
+/** Records a member borrowing a book, its due date, return status, and any calculated fine. */
 public class Transaction{
     private String transactionId;
     private Book book;
@@ -48,6 +49,7 @@ public class Transaction{
     public boolean isReturned(){
         return returnDate != null;
     }
+    // Completes a borrowing transaction once and records the return date and fine.
     public void finishReturn(LocalDate returnDate, double fine){
     if(this.returnDate != null){
         throw new IllegalStateException("Book is already returned!");
