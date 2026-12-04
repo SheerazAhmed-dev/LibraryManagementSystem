@@ -21,6 +21,7 @@ public class CustomStack<T>{
         return size == 0;
     }
 
+    // Places a new element above the current top, resizing the backing array when necessary.
     public void push(T data){
         if(data == null){
             throw new IllegalArgumentException("Cannot push null onto the stack");
@@ -33,6 +34,7 @@ public class CustomStack<T>{
         size++;
     }
 
+    // Removes and returns the top element, clearing its array slot to release the reference.
     public T pop(){
         if(isEmpty()){
             throw new IllegalStateException("stack is empty");
@@ -78,6 +80,7 @@ public class CustomStack<T>{
     }
 
     @SuppressWarnings("unchecked")
+    // Copies the current stack elements into a larger array while preserving their order.
     private void resize(){
         int newcapacity = capacity*2;
         T[] newarray = (T[]) new Object[newcapacity];
