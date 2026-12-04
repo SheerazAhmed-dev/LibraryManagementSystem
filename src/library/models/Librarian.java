@@ -1,4 +1,5 @@
 package library.models;
+/** Represents a library staff member and stores the librarian's designation. */
 public class Librarian extends Person{
     private String designation;
     public Librarian(String id, String name, String email, String phone, String designation){
