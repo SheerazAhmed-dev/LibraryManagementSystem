@@ -1,6 +1,7 @@
 package library.models;
 import java.time.LocalDateTime;
 
+/** Stores a timestamped record of an operation performed in the library system. */
 public class ActivityRecord{
     private String activityId;
     private String activityType;
